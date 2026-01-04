@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Disease Detection</title>
+</head>
+<body>
+  <h2>Disease Detection</h2>
+  <input type="text" id="symptoms" placeholder="Enter symptoms...">
+  <button onclick="detect()">Detect</button>
+  <div id="result"></div>
+
+  <script>
+    function detect() {
+      const symptoms = document.getElementById('symptoms').value;
+
+      fetch('/api/detect-disease', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ symptoms })
+      })
+      .then(response => response.json())
+      .then(data => {
+        document.getElementById('result').innerText =
+          `Diagnosis: ${data.diagnosis}, Accuracy: ${data.accuracy}`;
+      })
+      .catch(error => console.error('Error:', error));
+    }
+  </script>
+</body>
+</html>

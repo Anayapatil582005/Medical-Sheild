@@ -1,0 +1,283 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Medical Shield</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            display: flex;
+            flex-direction: column;
+            min-height: 100vh;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        .top-bar {
+            display: flex;
+            width: 100%;
+            height: 15vh;
+            background: rgba(44, 62, 80, 0.95);
+            align-items: center;
+            padding: 0 20px;
+            justify-content: space-between;
+            box-shadow: 0 2px 15px rgba(0,0,0,0.3);
+            position: relative;
+            z-index: 10;
+        }
+        .logo-container {
+            display: flex;
+            align-items: center;
+        }
+        .logo {
+            width: 50px;
+            height: 50px;
+            background: url('https://via.placeholder.com/50x50') no-repeat center center/contain;
+            margin-right: 10px;
+        }
+        .site-name {
+            color: white;
+            font-size: 24px;
+            font-weight: bold;
+            letter-spacing: 1px;
+        }
+        .nav-bar {
+            display: flex;
+            align-items: center;
+        }
+        .nav-bar a {
+            padding: 12px 22px;
+            margin: 0 8px;
+            background: transparent;
+            border: none;
+            color: white;
+            cursor: pointer;
+            font-size: 16px;
+            display: flex;
+            align-items: center;
+            transition: all 0.3s ease;
+            text-decoration: none;
+            border-radius: 5px;
+            font-weight: 500;
+        }
+        .nav-bar a:hover {
+            background: rgba(255, 255, 255, 0.15);
+        }
+        
+        /* Hero Section with Slideshow Background */
+        .hero-section {
+            position: relative;
+            height: 60vh;
+            overflow: hidden;
+        }
+        .slideshow {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+        }
+        .slide {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            background-size: cover;
+            background-position: center;
+            opacity: 0;
+            transition: opacity 1.5s ease-in-out;
+        }
+        .slide.active {
+            opacity: 1;
+        }
+        .hero-content {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            color: white;
+            z-index: 2;
+        }
+        .hero-content-inner {
+            max-width: 800px;
+            padding: 0 20px;
+        }
+        .hero-content h1 {
+            font-size: 3rem;
+            margin-bottom: 20px;
+            text-shadow: 2px 2px 5px rgba(0,0,0,0.5);
+            font-weight: 700;
+        }
+        .hero-content p {
+            font-size: 1.4rem;
+            line-height: 1.6;
+            margin-bottom: 30px;
+            text-shadow: 1px 1px 3px rgba(0,0,0,0.5);
+        }
+        .motivation {
+            font-size: 1.5rem;
+            font-style: italic;
+            margin: 30px 0;
+            max-width: 700px;
+            text-shadow: 1px 1px 3px rgba(0,0,0,0.5);
+            line-height: 1.6;
+        }
+        
+        /* Services Section */
+        .services-section {
+            padding: 60px 20px;
+            background-color: #f8f9fa;
+        }
+        .services-container {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 30px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        .service-card {
+            background: white;
+            color: #2c3e50;
+            padding: 30px;
+            border-radius: 10px;
+            width: 350px;
+            text-align: center;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            text-decoration: none;
+        }
+        .service-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 30px rgba(0,0,0,0.15);
+        }
+        .service-icon {
+            font-size: 3rem;
+            margin-bottom: 20px;
+            color: #3498db;
+        }
+        .service-card h3 {
+            font-size: 1.6rem;
+            margin-bottom: 15px;
+            color: #2c3e50;
+        }
+        .service-card p {
+            font-size: 1.1rem;
+            color: #555;
+            margin-bottom: 20px;
+            line-height: 1.6;
+        }
+        .cta-button {
+            display: inline-block;
+            padding: 10px 25px;
+            background-color: #3498db;
+            color: white;
+            border-radius: 5px;
+            text-decoration: none;
+            font-weight: 500;
+            transition: background-color 0.3s;
+        }
+        .service-card:hover .cta-button {
+            background-color: #2980b9;
+        }
+    </style>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.3/css/all.min.css">
+</head>
+<body>
+    <div class="top-bar">
+        <div class="logo-container">
+            <div class="logo"></div>
+            <div class="site-name">Medical Shield</div>
+        </div>
+        <div class="nav-bar">
+            <a href="C:\Users\anaya patil\OneDrive\Desktop\pro.html">
+                <i class="fas fa-home icon"></i> Home
+            </a>
+            <a href="C:\Users\anaya patil\OneDrive\Desktop\project\noti.html">
+                <i class="fas fa-bell icon"></i> Notification
+            </a>
+            <a href="C:\Users\anaya patil\OneDrive\Desktop\project\logi.html">
+                <i class="fas fa-sign-in-alt icon"></i> Login
+            </a>
+            <a href="C:\Users\anaya patil\OneDrive\Desktop\project\anu.html">
+                <i class="fas fa-cog icon"></i> Settings
+            </a>
+        </div>
+    </div>
+    
+    <!-- Hero Section with Slideshow Background -->
+    <section class="hero-section">
+        <div class="slideshow">
+            <div class="slide active" style="background-image: url('https://images.unsplash.com/photo-1576091160550-2173dba999ef?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80')"></div>
+            <div class="slide" style="background-image: url('https://images.unsplash.com/photo-1579684453423-f84349ef60b0?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80')"></div>
+            <div class="slide" style="background-image: url('https://images.unsplash.com/photo-1576091160399-112ba8d25d1d?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80')"></div>
+            <div class="slide" style="background-image: url('https://images.unsplash.com/photo-1576091160501-bbe57469278b?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80')"></div>
+        </div>
+        
+        <div class="hero-content">
+            <div class="hero-content-inner">
+                <h1>Your Health, Our Priority</h1>
+                <p>Advanced medical solutions at your fingertips</p>
+                <div class="motivation">
+                    "The art of medicine consists of amusing the patient while nature cures the disease." 
+                    <br>- Voltaire
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- Services Section -->
+    <section class="services-section">
+        <div class="services-container">
+            <a href="C:\Users\anaya patil\OneDrive\Desktop\aaaa.html" class="service-card">
+                <div class="service-icon">
+                    <i class="fas fa-diagnoses"></i>
+                </div>
+                <h3>AI Disease Detection</h3>
+                <p>Our advanced AI analyzes your symptoms with 95% accuracy to help identify potential health conditions early.</p>
+                <span class="cta-button">Start Diagnosis</span>
+            </a>
+            
+            <a href="pillbox.html" class="service-card">
+                <div class="service-icon">
+                    <i class="fas fa-pills"></i>
+                </div>
+                <h3>Smart Pillbox</h3>
+                <p>Never miss a dose with our intelligent medication management system that reminds you when to take your pills.</p>
+                <span class="cta-button">Manage Medications</span>
+            </a>
+            
+            <a href="telemedicine.html" class="service-card">
+                <div class="service-icon">
+                    <i class="fas fa-user-md"></i>
+                </div>
+                <h3>Virtual Consultations</h3>
+                <p>Connect instantly with certified doctors through our secure video consultation platform, available 24/7.</p>
+                <span class="cta-button">Book Appointment</span>
+            </a>
+        </div>
+    </section>
+
+    <script>
+        // Automatic Slideshow
+        document.addEventListener('DOMContentLoaded', function() {
+            const slides = document.querySelectorAll('.slide');
+            let currentSlide = 0;
+            
+            function nextSlide() {
+                slides[currentSlide].classList.remove('active');
+                currentSlide = (currentSlide + 1) % slides.length;
+                slides[currentSlide].classList.add('active');
+            }
+            
+            // Change slide every 5 seconds
+            setInterval(nextSlide, 5000);
+        });
+    </script>
+</body>
+</html>

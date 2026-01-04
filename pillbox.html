@@ -1,0 +1,1191 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Medical Shield - Smart Reminder System</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Arial', sans-serif;
+        }
+        
+        body {
+            background-color: #f5f9ff;
+            color: #333;
+            padding: 20px;
+        }
+        
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+            background-color: white;
+            border-radius: 15px;
+            box-shadow: 0 0 20px rgba(0, 0, 0, 0.1);
+            padding: 30px;
+        }
+        
+        header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 30px;
+            padding-bottom: 20px;
+            border-bottom: 1px solid #e0e6ed;
+        }
+        
+        h1 {
+            color: #2c7be5;
+            font-size: 28px;
+        }
+        
+        .tabs {
+            display: flex;
+            margin-bottom: 20px;
+            border-bottom: 1px solid #e0e6ed;
+        }
+        
+        .tab {
+            padding: 10px 20px;
+            cursor: pointer;
+            border-bottom: 3px solid transparent;
+            font-weight: 600;
+            color: #6c757d;
+        }
+        
+        .tab.active {
+            color: #2c7be5;
+            border-bottom-color: #2c7be5;
+        }
+        
+        .tab-content {
+            display: none;
+        }
+        
+        .tab-content.active {
+            display: block;
+        }
+        
+        .reminder-form {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+            margin-bottom: 30px;
+        }
+        
+        .form-group {
+            margin-bottom: 15px;
+        }
+        
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 600;
+            color: #495057;
+        }
+        
+        .form-group input, 
+        .form-group select,
+        .form-group textarea {
+            width: 100%;
+            padding: 12px 15px;
+            border: 1px solid #ced4da;
+            border-radius: 8px;
+            font-size: 16px;
+        }
+        
+        .form-group input:focus, 
+        .form-group select:focus,
+        .form-group textarea:focus {
+            outline: none;
+            border-color: #2c7be5;
+        }
+        
+        .add-btn {
+            background-color: #2c7be5;
+            color: white;
+            border: none;
+            padding: 12px 20px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: 600;
+            font-size: 16px;
+            transition: background-color 0.3s;
+            grid-column: span 2;
+        }
+        
+        .add-btn:hover {
+            background-color: #1a68d1;
+        }
+        
+        .reminders-list {
+            margin-top: 30px;
+        }
+        
+        .reminder-card {
+            background-color: #f8fafc;
+            border-radius: 10px;
+            padding: 20px;
+            margin-bottom: 15px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-left: 4px solid #2c7be5;
+        }
+        
+        .doctor-card {
+            border-left-color: #6f42c1;
+        }
+        
+        .reminder-info h3 {
+            color: #2c7be5;
+            margin-bottom: 5px;
+        }
+        
+        .doctor-info h3 {
+            color: #6f42c1;
+        }
+        
+        .reminder-info p {
+            color: #6c757d;
+            margin-bottom: 3px;
+        }
+        
+        .reminder-actions {
+            display: flex;
+            gap: 10px;
+        }
+        
+        .action-btn {
+            background: none;
+            border: none;
+            cursor: pointer;
+            font-size: 18px;
+            color: #6c757d;
+            transition: color 0.3s;
+        }
+        
+        .edit-btn:hover {
+            color: #2c7be5;
+        }
+        
+        .delete-btn:hover {
+            color: #ff4757;
+        }
+        
+        .taken-btn:hover {
+            color: #28a745;
+        }
+        
+        .alert-modal {
+            position: fixed;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            background-color: white;
+            border-radius: 10px;
+            box-shadow: 0 0 30px rgba(0, 0, 0, 0.2);
+            padding: 30px;
+            z-index: 1000;
+            max-width: 400px;
+            width: 90%;
+            display: none;
+        }
+        
+        .alert-modal.active {
+            display: block;
+            animation: fadeIn 0.3s;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+        
+        .alert-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+        
+        .alert-title {
+            font-size: 20px;
+            font-weight: 600;
+            color: #2c7be5;
+        }
+        
+        .close-alert {
+            background: none;
+            border: none;
+            font-size: 24px;
+            cursor: pointer;
+            color: #6c757d;
+        }
+        
+        .alert-body {
+            margin-bottom: 20px;
+        }
+        
+        .alert-actions {
+            display: flex;
+            justify-content: flex-end;
+            gap: 10px;
+        }
+        
+        .alert-btn {
+            padding: 10px 15px;
+            border-radius: 5px;
+            border: none;
+            cursor: pointer;
+            font-weight: 600;
+        }
+        
+        .snooze-btn {
+            background-color: #f8f9fa;
+            color: #495057;
+        }
+        
+        .taken-btn-alert {
+            background-color: #28a745;
+            color: white;
+        }
+        
+        .modal-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background-color: rgba(0, 0, 0, 0.5);
+            z-index: 999;
+            display: none;
+        }
+        
+        .modal-overlay.active {
+            display: block;
+        }
+        
+        .emergency-alert {
+            border-left-color: #ff4757 !important;
+            animation: pulse 2s infinite;
+        }
+        
+        @keyframes pulse {
+            0% { box-shadow: 0 0 0 0 rgba(255, 71, 87, 0.4); }
+            70% { box-shadow: 0 0 0 10px rgba(255, 71, 87, 0); }
+            100% { box-shadow: 0 0 0 0 rgba(255, 71, 87, 0); }
+        }
+        
+        .audio-controls {
+            margin-top: 20px;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+        
+        .audio-preview {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .audio-btn {
+            padding: 8px 12px;
+            background-color: #e9ecef;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+        
+        @media (max-width: 768px) {
+            .reminder-form {
+                grid-template-columns: 1fr;
+            }
+            
+            .add-btn {
+                grid-column: span 1;
+            }
+        }
+    </style>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1><i class="fas fa-shield-alt"></i> Medical Shield Reminders</h1>
+        </header>
+        
+        <div class="tabs">
+            <div class="tab active" data-tab="medication">Medication</div>
+            <div class="tab" data-tab="doctor">Doctor Appointments</div>
+        </div>
+        
+        <!-- Medication Tab -->
+        <div class="tab-content active" id="medication-tab">
+            <div class="reminder-form">
+                <div class="form-group">
+                    <label for="medicationName">Medication Name</label>
+                    <input type="text" id="medicationName" placeholder="e.g., Ibuprofen 200mg">
+                </div>
+                
+                <div class="form-group">
+                    <label for="dosage">Dosage</label>
+                    <input type="text" id="dosage" placeholder="e.g., 1 tablet">
+                </div>
+                
+                <div class="form-group">
+                    <label for="time">Time</label>
+                    <input type="time" id="time">
+                </div>
+                
+                <div class="form-group">
+                    <label for="frequency">Frequency</label>
+                    <select id="frequency">
+                        <option value="daily">Daily</option>
+                        <option value="weekly">Weekly</option>
+                        <option value="monthly">Monthly</option>
+                        <option value="custom">Custom</option>
+                    </select>
+                </div>
+                
+                <div class="form-group">
+                    <label for="startDate">Start Date</label>
+                    <input type="date" id="startDate">
+                </div>
+                
+                <div class="form-group">
+                    <label for="endDate">End Date (optional)</label>
+                    <input type="date" id="endDate">
+                </div>
+                
+                <div class="form-group">
+                    <label for="notes">Notes</label>
+                    <input type="text" id="notes" placeholder="Special instructions">
+                </div>
+                
+                <div class="form-group">
+                    <label for="notificationType">Alert Type</label>
+                    <select id="notificationType">
+                        <option value="standard">Standard Alert</option>
+                        <option value="vibration">Vibration Alert</option>
+                        <option value="alarm">Alarm Sound</option>
+                        <option value="emergency">Emergency Alert</option>
+                    </select>
+                </div>
+                
+                <div class="form-group" id="alarmSoundGroup">
+                    <label for="alarmSound">Alarm Sound</label>
+                    <select id="alarmSound">
+                        <option value="bell">Classic Bell</option>
+                        <option value="digital">Digital Beep</option>
+                        <option value="chime">Gentle Chime</option>
+                        <option value="siren">Emergency Siren</option>
+                    </select>
+                    <div class="audio-controls">
+                        <div class="audio-preview">
+                            <button class="audio-btn" id="previewAlarm"><i class="fas fa-play"></i> Preview</button>
+                            <span id="currentAlarmName">Classic Bell</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="form-group" id="vibrationPatternGroup">
+                    <label for="vibrationPattern">Vibration Pattern</label>
+                    <select id="vibrationPattern">
+                        <option value="short">Short Buzz</option>
+                        <option value="long">Long Buzz</option>
+                        <option value="pulse">Pulse Pattern</option>
+                        <option value="sos">SOS Pattern</option>
+                    </select>
+                    <div class="audio-controls">
+                        <div class="audio-preview">
+                            <button class="audio-btn" id="previewVibration"><i class="fas fa-vibrate"></i> Preview</button>
+                            <span id="currentVibrationName">Short Buzz</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <button class="add-btn" id="addReminder">
+                    <i class="fas fa-plus"></i> Add Medication Reminder
+                </button>
+            </div>
+            
+            <div class="reminders-list" id="medicationReminders">
+                <h2>Your Medication Reminders</h2>
+                <!-- Medication reminders will be added here dynamically -->
+            </div>
+        </div>
+        
+        <!-- Doctor Appointments Tab -->
+        <div class="tab-content" id="doctor-tab">
+            <div class="reminder-form">
+                <div class="form-group">
+                    <label for="doctorName">Doctor's Name</label>
+                    <input type="text" id="doctorName" placeholder="e.g., Dr. Smith">
+                </div>
+                
+                <div class="form-group">
+                    <label for="specialty">Specialty</label>
+                    <input type="text" id="specialty" placeholder="e.g., Cardiologist">
+                </div>
+                
+                <div class="form-group">
+                    <label for="appointmentDate">Appointment Date</label>
+                    <input type="date" id="appointmentDate">
+                </div>
+                
+                <div class="form-group">
+                    <label for="appointmentTime">Appointment Time</label>
+                    <input type="time" id="appointmentTime">
+                </div>
+                
+                <div class="form-group">
+                    <label for="location">Location</label>
+                    <input type="text" id="location" placeholder="Clinic/Hospital address">
+                </div>
+                
+                <div class="form-group">
+                    <label for="purpose">Purpose</label>
+                    <textarea id="purpose" placeholder="Reason for appointment"></textarea>
+                </div>
+                
+                <div class="form-group">
+                    <label for="doctorNotificationType">Alert Type</label>
+                    <select id="doctorNotificationType">
+                        <option value="standard">Standard Alert</option>
+                        <option value="vibration">Vibration Alert</option>
+                        <option value="alarm">Alarm Sound</option>
+                    </select>
+                </div>
+                
+                <div class="form-group" id="doctorAlarmSoundGroup">
+                    <label for="doctorAlarmSound">Alarm Sound</label>
+                    <select id="doctorAlarmSound">
+                        <option value="bell">Classic Bell</option>
+                        <option value="digital">Digital Beep</option>
+                        <option value="chime">Gentle Chime</option>
+                    </select>
+                    <div class="audio-controls">
+                        <div class="audio-preview">
+                            <button class="audio-btn" id="previewDoctorAlarm"><i class="fas fa-play"></i> Preview</button>
+                            <span id="currentDoctorAlarmName">Classic Bell</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="form-group" id="doctorVibrationPatternGroup">
+                    <label for="doctorVibrationPattern">Vibration Pattern</label>
+                    <select id="doctorVibrationPattern">
+                        <option value="short">Short Buzz</option>
+                        <option value="long">Long Buzz</option>
+                        <option value="pulse">Pulse Pattern</option>
+                    </select>
+                    <div class="audio-controls">
+                        <div class="audio-preview">
+                            <button class="audio-btn" id="previewDoctorVibration"><i class="fas fa-vibrate"></i> Preview</button>
+                            <span id="currentDoctorVibrationName">Short Buzz</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <button class="add-btn" id="addDoctorReminder">
+                    <i class="fas fa-plus"></i> Add Doctor Appointment
+                </button>
+            </div>
+            
+            <div class="reminders-list" id="doctorReminders">
+                <h2>Your Doctor Appointments</h2>
+                <!-- Doctor reminders will be added here dynamically -->
+            </div>
+        </div>
+    </div>
+    
+    <!-- Alert Modal -->
+    <div class="modal-overlay" id="modalOverlay"></div>
+    
+    <div class="alert-modal" id="alertModal">
+        <div class="alert-header">
+            <div class="alert-title" id="alertTitle">Time for Medication</div>
+            <button class="close-alert" id="closeAlert">&times;</button>
+        </div>
+        <div class="alert-body" id="alertBody">
+            It's time to take your medication.
+        </div>
+        <div class="alert-actions">
+            <button class="alert-btn snooze-btn" id="snoozeBtn">Snooze (10 min)</button>
+            <button class="alert-btn taken-btn-alert" id="takenBtnAlert">Taken</button>
+        </div>
+    </div>
+
+    <!-- Audio elements for alarm sounds -->
+    <audio id="bellSound" src="https://assets.mixkit.co/sfx/preview/mixkit-alarm-digital-clock-beep-989.mp3"></audio>
+    <audio id="digitalSound" src="https://assets.mixkit.co/sfx/preview/mixkit-digital-clock-digital-alarm-buzzer-992.mp3"></audio>
+    <audio id="chimeSound" src="https://assets.mixkit.co/sfx/preview/mixkit-positive-interface-beep-221.mp3"></audio>
+    <audio id="sirenSound" src="https://assets.mixkit.co/sfx/preview/mixkit-emergency-ambulance-siren-1009.mp3"></audio>
+
+    <script>
+        // Tab functionality
+        const tabs = document.querySelectorAll('.tab');
+        tabs.forEach(tab => {
+            tab.addEventListener('click', () => {
+                // Remove active class from all tabs and contents
+                document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+                document.querySelectorAll('.tab-content').forEach(c => c.classList.remove('active'));
+                
+                // Add active class to clicked tab and corresponding content
+                tab.classList.add('active');
+                const tabId = tab.dataset.tab + '-tab';
+                document.getElementById(tabId).classList.add('active');
+            });
+        });
+        
+        // Sound functionality
+        const alarmSounds = {
+            'bell': document.getElementById('bellSound'),
+            'digital': document.getElementById('digitalSound'),
+            'chime': document.getElementById('chimeSound'),
+            'siren': document.getElementById('sirenSound')
+        };
+        
+        const soundNames = {
+            'bell': 'Classic Bell',
+            'digital': 'Digital Beep',
+            'chime': 'Gentle Chime',
+            'siren': 'Emergency Siren'
+        };
+        
+        const vibrationNames = {
+            'short': 'Short Buzz',
+            'long': 'Long Buzz',
+            'pulse': 'Pulse Pattern',
+            'sos': 'SOS Pattern'
+        };
+        
+        // Preview alarm sounds
+        document.getElementById('previewAlarm').addEventListener('click', () => {
+            const soundType = document.getElementById('alarmSound').value;
+            alarmSounds[soundType].currentTime = 0;
+            alarmSounds[soundType].play();
+        });
+        
+        document.getElementById('previewDoctorAlarm').addEventListener('click', () => {
+            const soundType = document.getElementById('doctorAlarmSound').value;
+            alarmSounds[soundType].currentTime = 0;
+            alarmSounds[soundType].play();
+        });
+        
+        // Update sound names when selection changes
+        document.getElementById('alarmSound').addEventListener('change', function() {
+            document.getElementById('currentAlarmName').textContent = soundNames[this.value];
+        });
+        
+        document.getElementById('doctorAlarmSound').addEventListener('change', function() {
+            document.getElementById('currentDoctorAlarmName').textContent = soundNames[this.value];
+        });
+        
+        document.getElementById('vibrationPattern').addEventListener('change', function() {
+            document.getElementById('currentVibrationName').textContent = vibrationNames[this.value];
+        });
+        
+        document.getElementById('doctorVibrationPattern').addEventListener('change', function() {
+            document.getElementById('currentDoctorVibrationName').textContent = vibrationNames[this.value];
+        });
+        
+        // Vibration API (will only work on supported devices)
+        function vibrateDevice(pattern) {
+            // Check if vibration API is supported
+            if (!navigator.vibrate) {
+                console.log("Vibration API not supported");
+                return;
+            }
+            
+            let vibrationPattern;
+            switch(pattern) {
+                case 'short':
+                    vibrationPattern = [100];
+                    break;
+                case 'long':
+                    vibrationPattern = [500];
+                    break;
+                case 'pulse':
+                    vibrationPattern = [100, 100, 100];
+                    break;
+                case 'sos':
+                    vibrationPattern = [100, 100, 100, 500, 500, 500, 100, 100, 100];
+                    break;
+                default:
+                    vibrationPattern = [100];
+            }
+            
+            navigator.vibrate(vibrationPattern);
+        }
+        
+        // Preview vibration patterns
+        document.getElementById('previewVibration').addEventListener('click', () => {
+            const pattern = document.getElementById('vibrationPattern').value;
+            vibrateDevice(pattern);
+        });
+        
+        document.getElementById('previewDoctorVibration').addEventListener('click', () => {
+            const pattern = document.getElementById('doctorVibrationPattern').value;
+            vibrateDevice(pattern);
+        });
+        
+        // Show/hide alarm and vibration options based on notification type
+        function updateNotificationOptions() {
+            const notificationType = document.getElementById('notificationType').value;
+            const alarmGroup = document.getElementById('alarmSoundGroup');
+            const vibrationGroup = document.getElementById('vibrationPatternGroup');
+            
+            alarmGroup.style.display = notificationType === 'alarm' || notificationType === 'emergency' ? 'block' : 'none';
+            vibrationGroup.style.display = notificationType === 'vibration' ? 'block' : 'none';
+        }
+        
+        function updateDoctorNotificationOptions() {
+            const notificationType = document.getElementById('doctorNotificationType').value;
+            const alarmGroup = document.getElementById('doctorAlarmSoundGroup');
+            const vibrationGroup = document.getElementById('doctorVibrationPatternGroup');
+            
+            alarmGroup.style.display = notificationType === 'alarm' ? 'block' : 'none';
+            vibrationGroup.style.display = notificationType === 'vibration' ? 'block' : 'none';
+        }
+        
+        document.getElementById('notificationType').addEventListener('change', updateNotificationOptions);
+        document.getElementById('doctorNotificationType').addEventListener('change', updateDoctorNotificationOptions);
+        
+        // Initialize notification options
+        updateNotificationOptions();
+        updateDoctorNotificationOptions();
+        
+        // Sample data
+        let medicationReminders = [
+            {
+                id: 1,
+                name: "Metformin",
+                dosage: "1 tablet",
+                time: "08:00",
+                frequency: "daily",
+                notes: "Take with breakfast",
+                notificationType: "standard",
+                alarmSound: "bell",
+                vibrationPattern: "short",
+                nextAlert: getNextAlertTime("08:00", "daily")
+            },
+            {
+                id: 2,
+                name: "Lisinopril",
+                dosage: "10mg",
+                time: "15:00",
+                frequency: "daily",
+                notes: "",
+                notificationType: "vibration",
+                vibrationPattern: "pulse",
+                nextAlert: getNextAlertTime("15:00", "daily")
+            },
+            {
+                id: 3,
+                name: "Atorvastatin",
+                dosage: "20mg",
+                time: "20:00",
+                frequency: "daily",
+                notes: "Take before bed",
+                notificationType: "alarm",
+                alarmSound: "digital",
+                nextAlert: getNextAlertTime("20:00", "daily")
+            }
+        ];
+        
+        let doctorReminders = [
+            {
+                id: 1,
+                doctorName: "Dr. Smith",
+                specialty: "Cardiologist",
+                date: getFormattedDate(new Date(Date.now() + 86400000)), // Tomorrow
+                time: "14:30",
+                location: "City Medical Center, Room 205",
+                purpose: "Follow-up on blood pressure medication",
+                notificationType: "standard",
+                nextAlert: getNextDoctorAlertTime(new Date(Date.now() + 86400000), "14:30")
+            }
+        ];
+        
+        // Helper functions
+        function formatTime(timeString) {
+            const [hours, minutes] = timeString.split(':');
+            const hour = parseInt(hours);
+            const ampm = hour >= 12 ? 'PM' : 'AM';
+            const displayHour = hour % 12 || 12;
+            return `${displayHour}:${minutes} ${ampm}`;
+        }
+        
+        function formatFrequency(frequency) {
+            const frequencyMap = {
+                'daily': 'Daily',
+                'weekly': 'Weekly',
+                'monthly': 'Monthly',
+                'custom': 'Custom'
+            };
+            return frequencyMap[frequency] || frequency;
+        }
+        
+        function formatNotificationType(type) {
+            const typeMap = {
+                'standard': 'Standard Alert',
+                'vibration': 'Vibration Alert',
+                'alarm': 'Alarm Sound',
+                'emergency': 'Emergency Alert'
+            };
+            return typeMap[type] || type;
+        }
+        
+        function getFormattedDate(date) {
+            const year = date.getFullYear();
+            const month = String(date.getMonth() + 1).padStart(2, '0');
+            const day = String(date.getDate()).padStart(2, '0');
+            return `${year}-${month}-${day}`;
+        }
+        
+        function getNextAlertTime(time, frequency) {
+            const now = new Date();
+            const [hours, minutes] = time.split(':');
+            const alertTime = new Date();
+            alertTime.setHours(parseInt(hours), parseInt(minutes), 0, 0);
+            
+            if (frequency === 'daily') {
+                if (now > alertTime) {
+                    alertTime.setDate(alertTime.getDate() + 1);
+                }
+                return alertTime;
+            }
+            
+            // For simplicity, we'll just return today's time for other frequencies
+            // In a real app, you'd calculate based on the specific frequency
+            return alertTime;
+        }
+        
+        function getNextDoctorAlertTime(date, time) {
+            const [hours, minutes] = time.split(':');
+            const alertTime = new Date(date);
+            alertTime.setHours(parseInt(hours), parseInt(minutes), 0, 0);
+            
+            // Set reminder for 1 hour before appointment
+            alertTime.setHours(alertTime.getHours() - 1);
+            
+            return alertTime;
+        }
+        
+        // Display functions
+        function displayMedicationReminders() {
+            const container = document.getElementById('medicationReminders');
+            container.innerHTML = '<h2>Your Medication Reminders</h2>';
+            
+            if (medicationReminders.length === 0) {
+                container.innerHTML += '<p>No medication reminders added yet.</p>';
+                return;
+            }
+            
+            medicationReminders.forEach(reminder => {
+                const card = document.createElement('div');
+                card.className = 'reminder-card';
+                if (reminder.notificationType === 'emergency') {
+                    card.classList.add('emergency-alert');
+                }
+                
+                card.innerHTML = `
+                    <div class="reminder-info">
+                        <h3>${reminder.name}</h3>
+                        <p><strong>Dosage:</strong> ${reminder.dosage}</p>
+                        <p><strong>Time:</strong> ${formatTime(reminder.time)} • ${formatFrequency(reminder.frequency)}</p>
+                        ${reminder.notes ? `<p><strong>Notes:</strong> ${reminder.notes}</p>` : ''}
+                        <p><strong>Alert:</strong> ${formatNotificationType(reminder.notificationType)}</p>
+                        ${reminder.notificationType === 'alarm' || reminder.notificationType === 'emergency' ? 
+                          `<p><strong>Sound:</strong> ${soundNames[reminder.alarmSound] || reminder.alarmSound}</p>` : ''}
+                        ${reminder.notificationType === 'vibration' ? 
+                          `<p><strong>Vibration:</strong> ${vibrationNames[reminder.vibrationPattern] || reminder.vibrationPattern}</p>` : ''}
+                        <p><strong>Next Alert:</strong> ${reminder.nextAlert.toLocaleString()}</p>
+                    </div>
+                    <div class="reminder-actions">
+                        <button class="action-btn edit-btn" data-id="${reminder.id}"><i class="fas fa-edit"></i></button>
+                        <button class="action-btn delete-btn" data-id="${reminder.id}"><i class="fas fa-trash-alt"></i></button>
+                    </div>
+                `;
+                container.appendChild(card);
+            });
+            
+            // Add event listeners
+            document.querySelectorAll('#medicationReminders .edit-btn').forEach(btn => {
+                btn.addEventListener('click', (e) => editMedicationReminder(e.target.closest('button').dataset.id));
+            });
+            
+            document.querySelectorAll('#medicationReminders .delete-btn').forEach(btn => {
+                btn.addEventListener('click', (e) => deleteMedicationReminder(e.target.closest('button').dataset.id));
+            });
+        }
+        
+        function displayDoctorReminders() {
+            const container = document.getElementById('doctorReminders');
+            container.innerHTML = '<h2>Your Doctor Appointments</h2>';
+            
+            if (doctorReminders.length === 0) {
+                container.innerHTML += '<p>No doctor appointments scheduled yet.</p>';
+                return;
+            }
+            
+            doctorReminders.forEach(reminder => {
+                const card = document.createElement('div');
+                card.className = 'reminder-card doctor-card';
+                
+                card.innerHTML = `
+                    <div class="reminder-info">
+                        <h3>${reminder.doctorName} (${reminder.specialty})</h3>
+                        <p><strong>Date:</strong> ${new Date(reminder.date).toDateString()}</p>
+                        <p><strong>Time:</strong> ${formatTime(reminder.time)}</p>
+                        <p><strong>Location:</strong> ${reminder.location}</p>
+                        <p><strong>Purpose:</strong> ${reminder.purpose}</p>
+                        <p><strong>Alert:</strong> ${formatNotificationType(reminder.notificationType)}</p>
+                        ${reminder.notificationType === 'alarm' ? 
+                          `<p><strong>Sound:</strong> ${soundNames[reminder.alarmSound] || reminder.alarmSound}</p>` : ''}
+                        ${reminder.notificationType === 'vibration' ? 
+                          `<p><strong>Vibration:</strong> ${vibrationNames[reminder.vibrationPattern] || reminder.vibrationPattern}</p>` : ''}
+                        <p><strong>Next Alert:</strong> ${reminder.nextAlert.toLocaleString()}</p>
+                    </div>
+                    <div class="reminder-actions">
+                        <button class="action-btn edit-btn" data-id="${reminder.id}"><i class="fas fa-edit"></i></button>
+                        <button class="action-btn delete-btn" data-id="${reminder.id}"><i class="fas fa-trash-alt"></i></button>
+                    </div>
+                `;
+                container.appendChild(card);
+            });
+            
+            // Add event listeners
+            document.querySelectorAll('#doctorReminders .edit-btn').forEach(btn => {
+                btn.addEventListener('click', (e) => editDoctorReminder(e.target.closest('button').dataset.id));
+            });
+            
+            document.querySelectorAll('#doctorReminders .delete-btn').forEach(btn => {
+                btn.addEventListener('click', (e) => deleteDoctorReminder(e.target.closest('button').dataset.id));
+            });
+        }
+        
+        // Add new medication reminder
+        document.getElementById('addReminder').addEventListener('click', () => {
+            const name = document.getElementById('medicationName').value;
+            const dosage = document.getElementById('dosage').value;
+            const time = document.getElementById('time').value;
+            const frequency = document.getElementById('frequency').value;
+            const notes = document.getElementById('notes').value;
+            const notificationType = document.getElementById('notificationType').value;
+            const alarmSound = document.getElementById('alarmSound').value;
+            const vibrationPattern = document.getElementById('vibrationPattern').value;
+            
+            if (!name || !dosage || !time) {
+                alert('Please fill in all required fields');
+                return;
+            }
+            
+            const newReminder = {
+                id: medicationReminders.length > 0 ? Math.max(...medicationReminders.map(r => r.id)) + 1 : 1,
+                name,
+                dosage,
+                time,
+                frequency,
+                notes,
+                notificationType,
+                alarmSound,
+                vibrationPattern,
+                nextAlert: getNextAlertTime(time, frequency)
+            };
+            
+            medicationReminders.push(newReminder);
+            displayMedicationReminders();
+            
+            // Clear form
+            document.getElementById('medicationName').value = '';
+            document.getElementById('dosage').value = '';
+            document.getElementById('time').value = '';
+            document.getElementById('notes').value = '';
+        });
+        
+        // Add new doctor reminder
+        document.getElementById('addDoctorReminder').addEventListener('click', () => {
+            const doctorName = document.getElementById('doctorName').value;
+            const specialty = document.getElementById('specialty').value;
+            const date = document.getElementById('appointmentDate').value;
+            const time = document.getElementById('appointmentTime').value;
+            const location = document.getElementById('location').value;
+            const purpose = document.getElementById('purpose').value;
+            const notificationType = document.getElementById('doctorNotificationType').value;
+            const alarmSound = document.getElementById('doctorAlarmSound').value;
+            const vibrationPattern = document.getElementById('doctorVibrationPattern').value;
+            
+            if (!doctorName || !date || !time || !location || !purpose) {
+                alert('Please fill in all required fields');
+                return;
+            }
+            
+            const newReminder = {
+                id: doctorReminders.length > 0 ? Math.max(...doctorReminders.map(r => r.id)) + 1 : 1,
+                doctorName,
+                specialty,
+                date,
+                time,
+                location,
+                purpose,
+                notificationType,
+                alarmSound,
+                vibrationPattern,
+                nextAlert: getNextDoctorAlertTime(new Date(date), time)
+            };
+            
+            doctorReminders.push(newReminder);
+            displayDoctorReminders();
+            
+            // Clear form
+            document.getElementById('doctorName').value = '';
+            document.getElementById('specialty').value = '';
+            document.getElementById('appointmentDate').value = '';
+            document.getElementById('appointmentTime').value = '';
+            document.getElementById('location').value = '';
+            document.getElementById('purpose').value = '';
+        });
+        
+        // Edit/delete functions
+        function editMedicationReminder(id) {
+            const reminder = medicationReminders.find(r => r.id == id);
+            if (!reminder) return;
+            
+            document.getElementById('medicationName').value = reminder.name;
+            document.getElementById('dosage').value = reminder.dosage;
+            document.getElementById('time').value = reminder.time;
+            document.getElementById('frequency').value = reminder.frequency;
+            document.getElementById('notes').value = reminder.notes;
+            document.getElementById('notificationType').value = reminder.notificationType;
+            
+            if (reminder.alarmSound) {
+                document.getElementById('alarmSound').value = reminder.alarmSound;
+            }
+            
+            if (reminder.vibrationPattern) {
+                document.getElementById('vibrationPattern').value = reminder.vibrationPattern;
+            }
+            
+            updateNotificationOptions();
+            
+            // Remove the reminder from the list
+            medicationReminders = medicationReminders.filter(r => r.id != id);
+            displayMedicationReminders();
+        }
+        
+        function deleteMedicationReminder(id) {
+            const reminder = medicationReminders.find(r => r.id == id);
+            if (!reminder) return;
+            
+            if (confirm(`Are you sure you want to delete the reminder for ${reminder.name}?`)) {
+                medicationReminders = medicationReminders.filter(r => r.id != id);
+                displayMedicationReminders();
+            }
+        }
+        
+        function editDoctorReminder(id) {
+            const reminder = doctorReminders.find(r => r.id == id);
+            if (!reminder) return;
+            
+            document.getElementById('doctorName').value = reminder.doctorName;
+            document.getElementById('specialty').value = reminder.specialty;
+            document.getElementById('appointmentDate').value = reminder.date;
+            document.getElementById('appointmentTime').value = reminder.time;
+            document.getElementById('location').value = reminder.location;
+            document.getElementById('purpose').value = reminder.purpose;
+            document.getElementById('doctorNotificationType').value = reminder.notificationType;
+            
+            if (reminder.alarmSound) {
+                document.getElementById('doctorAlarmSound').value = reminder.alarmSound;
+            }
+            
+            if (reminder.vibrationPattern) {
+                document.getElementById('doctorVibrationPattern').value = reminder.vibrationPattern;
+            }
+            
+            updateDoctorNotificationOptions();
+            
+            // Remove the reminder from the list
+            doctorReminders = doctorReminders.filter(r => r.id != id);
+            displayDoctorReminders();
+        }
+        
+        function deleteDoctorReminder(id) {
+            const reminder = doctorReminders.find(r => r.id == id);
+            if (!reminder) return;
+            
+            if (confirm(`Are you sure you want to delete the appointment with ${reminder.doctorName}?`)) {
+                doctorReminders = doctorReminders.filter(r => r.id != id);
+                displayDoctorReminders();
+            }
+        }
+        
+        // Alert system
+        const alertModal = document.getElementById('alertModal');
+        const modalOverlay = document.getElementById('modalOverlay');
+        const closeAlert = document.getElementById('closeAlert');
+        const snoozeBtn = document.getElementById('snoozeBtn');
+        const takenBtnAlert = document.getElementById('takenBtnAlert');
+        
+        let activeAlarmInterval;
+        let activeVibrationInterval;
+        
+        function showAlert(title, message, type = 'standard', alarmSound = 'bell', vibrationPattern = 'short') {
+            document.getElementById('alertTitle').textContent = title;
+            document.getElementById('alertBody').textContent = message;
+            
+            alertModal.classList.add('active');
+            modalOverlay.classList.add('active');
+            
+            // Clear any existing alarms/vibrations
+            stopAlarm();
+            stopVibration();
+            
+            // Play sound based on alert type
+            if (type === 'alarm' || type === 'emergency') {
+                playAlarm(alarmSound, type === 'emergency');
+            }
+            
+            // Activate vibration if needed
+            if (type === 'vibration') {
+                startVibration(vibrationPattern);
+            }
+        }
+        
+        function playAlarm(soundType, isEmergency) {
+            // Stop any currently playing sound
+            Object.values(alarmSounds).forEach(sound => {
+                sound.pause();
+                sound.currentTime = 0;
+            });
+            
+            // Play the selected sound
+            alarmSounds[soundType].play();
+            
+            // For emergency, repeat the sound every 5 seconds
+            if (isEmergency) {
+                activeAlarmInterval = setInterval(() => {
+                    alarmSounds[soundType].currentTime = 0;
+                    alarmSounds[soundType].play();
+                }, 5000);
+            }
+        }
+        
+        function startVibration(pattern) {
+            // Vibrate immediately
+            vibrateDevice(pattern);
+            
+            // For continuous vibration, repeat every 3 seconds
+            activeVibrationInterval = setInterval(() => {
+                vibrateDevice(pattern);
+            }, 3000);
+        }
+        
+        function stopAlarm() {
+            Object.values(alarmSounds).forEach(sound => {
+                sound.pause();
+                sound.currentTime = 0;
+            });
+            
+            if (activeAlarmInterval) {
+                clearInterval(activeAlarmInterval);
+                activeAlarmInterval = null;
+            }
+        }
+        
+        function stopVibration() {
+            if (navigator.vibrate) {
+                navigator.vibrate(0);
+            }
+            
+            if (activeVibrationInterval) {
+                clearInterval(activeVibrationInterval);
+                activeVibrationInterval = null;
+            }
+        }
+        
+        function closeAlertModal() {
+            alertModal.classList.remove('active');
+            modalOverlay.classList.remove('active');
+            stopAlarm();
+            stopVibration();
+        }
+        
+        closeAlert.addEventListener('click', closeAlertModal);
+        modalOverlay.addEventListener('click', closeAlertModal);
+        
+        snoozeBtn.addEventListener('click', () => {
+            // In a real app, you would reschedule the alert for 10 minutes later
+            closeAlertModal();
+            console.log('Snoozed for 10 minutes');
+            
+            // Show notification that reminder was snoozed
+            alert("Reminder snoozed for 10 minutes");
+        });
+        
+        takenBtnAlert.addEventListener('click', () => {
+            // In a real app, you would mark the medication as taken
+            closeAlertModal();
+            console.log('Marked as taken');
+            
+            // Show notification that medication was taken
+            alert("Medication marked as taken");
+        });
+        
+        // Check for due reminders
+        function checkReminders() {
+            const now = new Date();
+            
+            // Check medication reminders
+            medicationReminders.forEach(reminder => {
+                if (now >= reminder.nextAlert) {
+                    showAlert(
+                        'Time for Medication', 
+                        `It's time to take your ${reminder.dosage} of ${reminder.name}. ${reminder.notes ? `Notes: ${reminder.notes}` : ''}`,
+                        reminder.notificationType,
+                        reminder.alarmSound,
+                        reminder.vibrationPattern
+                    );
+                    
+                    // Reschedule next alert based on frequency
+                    reminder.nextAlert = getNextAlertTime(reminder.time, reminder.frequency);
+                    displayMedicationReminders();
+                }
+            });
+            
+            // Check doctor reminders
+            doctorReminders.forEach(reminder => {
+                if (now >= reminder.nextAlert) {
+                    showAlert(
+                        'Upcoming Doctor Appointment', 
+                        `You have an appointment with ${reminder.doctorName} (${reminder.specialty}) at ${formatTime(reminder.time)}. Location: ${reminder.location}`,
+                        reminder.notificationType,
+                        reminder.alarmSound,
+                        reminder.vibrationPattern
+                    );
+                    
+                    // Don't reschedule doctor alerts (one-time)
+                    reminder.nextAlert = new Date(8640000000000000); // Far future date
+                    displayDoctorReminders();
+                }
+            });
+        }
+        
+        // Initialize the app
+        displayMedicationReminders();
+        displayDoctorReminders();
+        
+        // Check reminders every minute
+        setInterval(checkReminders, 60000);
+        
+        // Also check immediately on load
+        checkReminders();
+    </script>
+</body>
+</html>
